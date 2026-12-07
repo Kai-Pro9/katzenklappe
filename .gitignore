@@ -6,3 +6,4 @@ runs/
 events/
 models/
 *.pt
+*.zip
