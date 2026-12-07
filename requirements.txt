@@ -1,0 +1,8 @@
+# Auf dem Raspberry Pi zusätzlich per apt: python3-picamera2 python3-gpiozero
+# (venv mit --system-site-packages anlegen, siehe README)
+ultralytics>=8.3
+opencv-python-headless
+pyyaml
+ncnn          # schnelle Inferenz auf dem Pi
+pnnx          # nur zum Exportieren (tools/train.py)
+pytest

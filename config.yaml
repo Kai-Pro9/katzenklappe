@@ -1,0 +1,41 @@
+# Konfiguration Katzenklappe
+
+cats:
+  # Klassennamen aus dem Identitäts-Modell (= Ordnernamen in data/identitaet/)
+  allowed: [katze1, katze2]
+
+camera:
+  backend: picamera2      # picamera2 (Pi-Kamera) oder opencv (USB-Kamera, RTSP, Videodatei)
+  source: 0               # nur bei opencv: 0, /dev/video0, rtsp://..., test.mp4
+  width: 1280
+  height: 720
+  fps: 10
+
+models:
+  detector: models/yolo11n_ncnn_model      # oder yolo11n.pt (langsamer)
+  identity: models/identitaet_ncnn_model   # von tools/train.py erzeugt
+  prey: models/beute_ncnn_model            # von tools/train.py erzeugt
+  prey_class: beute
+  detector_conf: 0.4
+  imgsz: 640
+  crop_padding: 0.15
+
+decision:
+  min_identity_conf: 0.85     # so sicher muss die Identität sein
+  prey_block_threshold: 0.5   # ab dieser Beute-Wahrscheinlichkeit: Sperre
+  prey_clear_threshold: 0.2   # nur darunter gilt ein Bild als "ohne Beute"
+  frames_required: 3          # so viele gute Bilder ...
+  window_s: 2.0               # ... innerhalb dieses Zeitfensters
+  open_duration_s: 8          # Klappe so lange offen halten (verlängert sich)
+  prey_lockout_s: 300         # Sperre nach Beute-Erkennung (5 min)
+  foreign_report_interval_s: 60
+
+relay:
+  backend: gpio               # gpio oder dummy
+  pin: 17                     # BCM-Nummer (GPIO17 = Pin 11)
+  active_high: true           # viele Relais-Module schalten bei LOW -> dann false
+
+logging:
+  events_dir: events          # Schnappschüsse bei Öffnen/Beute/fremder Katze
+  collect_crops: true         # Katzen-Ausschnitte für Nachtraining sammeln
+  collect_dir: data/unsortiert
